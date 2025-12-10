@@ -1,0 +1,88 @@
+import java.util.Scanner;
+
+
+public class ElectionVoteCounter {
+
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+
+        // Candidate names
+        String[] candidates = {"Candidate A", "Candidate B", "Candidate C"};
+        int[] votes = {0, 0, 0};
+
+
+        int choice;
+
+
+        System.out.println("=== ELECTION VOTE COUNTER ===");
+
+
+        // Voting loop
+        do {
+            System.out.println("\nChoose a candidate to vote:");
+            System.out.println("1. " + candidates[0]);
+            System.out.println("2. " + candidates[1]);
+            System.out.println("3. " + candidates[2]);
+            System.out.println("4. Show Results & Exit");
+            System.out.print("Enter your choice: ");
+
+
+            choice = sc.nextInt();
+
+
+            switch (choice) {
+                case 1:
+                    votes[0]++;
+                    System.out.println("Vote cast for " + candidates[0]);
+                    break;
+
+
+                case 2:
+                    votes[1]++;
+                    System.out.println("Vote cast for " + candidates[1]);
+                    break;
+
+
+                case 3:
+                    votes[2]++;
+                    System.out.println("Vote cast for " + candidates[2]);
+                    break;
+
+
+                case 4:
+                    System.out.println("\n=== FINAL RESULTS ===");
+                    for (int i = 0; i < candidates.length; i++) {
+                        System.out.println(candidates[i] + ": " + votes[i] + " votes");
+                    }
+
+
+                    // Finding winner
+                    int max = votes[0];
+                    int winnerIndex = 0;
+
+
+                    for (int i = 1; i < votes.length; i++) {
+                        if (votes[i] > max) {
+                            max = votes[i];
+                            winnerIndex = i;
+                        }
+                    }
+
+
+                    System.out.println("\nWinner: " + candidates[winnerIndex] + " 🎉");
+                    break;
+
+
+                default:
+                    System.out.println("Invalid choice! Try again.");
+            }
+
+
+        } while (choice != 4);
+
+
+        sc.close();
+    }
+}
